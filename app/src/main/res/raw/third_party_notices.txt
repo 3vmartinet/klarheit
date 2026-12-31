@@ -1,0 +1,14 @@
+Third-party notices — Klarheit launcher
+
+TeX Gyre Heros Bold (res/font/tex_gyre_heros_bold.otf)
+Copyright 2007-2016 for TeX Gyre extensions by B. Jackowski, J.M. Nowacki et al.
+(on behalf of TeX users groups). Based on URW Nimbus Sans L, (URW)++ Design &
+Development. Distributed under the GUST Font License (GFL), version 1.0:
+https://www.gust.org.pl/projects/e-foundry/licenses
+The GFL is legally equivalent to the LaTeX Project Public License (LPPL) 1.3c or
+later; the font may be freely used, embedded and redistributed.
+
+iOS 4 and iOS 6 default wallpapers (res/drawable-nodpi/wallpaper_ios4.jpg,
+wallpaper_ios6.jpg) are Apple artwork, taken from
+https://github.com/SniperGER/iOS-Wallpapers for this personal launcher at the
+owner's request (specs/005-classic-ios-home-refresh/spec.md, FR-013).

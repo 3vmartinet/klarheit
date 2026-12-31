@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://klarheit.dev/schemas/layout-snapshot-v1.json",
+  "title": "LayoutSnapshot",
+  "description": "The single persisted home-screen document. Stores user decisions (positions, gaps, folders) only; labels, icons and page ordering beyond index are derived at runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "pages", "dock", "folders"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Schema version. Readers with a higher supported version must not overwrite this document."
+    },
+    "pages": {
+      "type": "array",
+      "description": "Contiguous home pages, ordered by index ascending. At least one page always exists.",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/page" }
+    },
+    "dock": {
+      "type": "array",
+      "description": "Exactly four dock slots, ordered left to right. null means an empty slot.",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "$ref": "#/$defs/nullableSlot" }
+    },
+    "folders": {
+      "type": "array",
+      "description": "Folder definitions referenced by Slot.folderId. Every folderId appears exactly once.",
+      "items": { "$ref": "#/$defs/folder" }
+    },
+    "meta": { "$ref": "#/$defs/meta" }
+  },
+  "$defs": {
+    "appKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packageName", "className", "userSerial"],
+      "properties": {
+        "packageName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Package name of the launchable activity.",
+          "pattern": "^[A-Za-z0-9_]+(\\.[A-Za-z0-9_]+)+$"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Fully qualified class name of the LauncherActivityInfo component."
+        },
+        "userSerial": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Stable profile identity. The UserHandle itself is resolved from this at runtime and is never persisted."
+        }
+      }
+    },
+    "slot": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "app"],
+          "properties": {
+            "type": { "const": "app" },
+            "app": { "$ref": "#/$defs/appKey" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "folderId"],
+          "properties": {
+            "type": { "const": "folder" },
+            "folderId": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "nullableSlot": {
+      "description": "A dock slot is either an item or empty.",
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/slot" }]
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "cells", "pinnedGaps"],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Contiguous from 0 with no gaps in the pages array."
+        },
+        "cells": {
+          "type": "object",
+          "description": "Sparse map keyed by row-major cell index (0..23). Absent key = empty cell.",
+          "propertyNames": { "pattern": "^(?:[0-9]|1[0-9]|2[0-3])$" },
+          "additionalProperties": { "$ref": "#/$defs/slot" }
+        },
+        "pinnedGaps": {
+          "type": "array",
+          "description": "Empty cells the user deliberately created. Must not intersect cells' keys.",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 0, "maximum": 23 }
+        }
+      }
+    },
+    "folder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "pages"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "UUID assigned at creation; stable for the folder's life."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Trimmed, non-blank. Runtime falls back to 'Folder' when blank."
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Folder mini-grid pages in order; each page holds at most 9 apps in row-major order.",
+          "items": {
+            "type": "object",
+            "propertyNames": { "pattern": "^[0-8]$" },
+            "additionalProperties": { "$ref": "#/$defs/appKey" },
+            "maxProperties": 9
+          }
+        }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "savedAtEpochMillis": { "type": "integer", "minimum": 0 },
+        "appVersion": { "type": "string" }
+      }
+    }
+  }
+}

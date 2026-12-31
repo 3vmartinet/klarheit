@@ -1,0 +1,16 @@
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+progress round=20 elapsed=46s
+progress round=40 elapsed=95s
+progress round=60 elapsed=146s
+progress round=80 elapsed=197s
+progress round=100 elapsed=248s
+progress round=120 elapsed=299s
+progress round=140 elapsed=349s
+progress round=160 elapsed=397s
+progress round=180 elapsed=448s
+progress round=200 elapsed=498s
+progress round=220 elapsed=548s
+progress round=240 elapsed=599s
+rounds=241
+violations=0
+klarbeit-warnings=0

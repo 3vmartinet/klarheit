@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 013 T043: debug-only test host whose composition survives a real rotation like MainActivity's
+     (same configChanges). Absent from release builds. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".RotationHostActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|fontScale|layoutDirection|keyboard|keyboardHidden|navigation"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+    </application>
+</manifest>

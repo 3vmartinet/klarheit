@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Klarheit</string>
+    <string name="role_title">Make Klarheit your home screen</string>
+    <string name="role_body">Klarheit arranges your apps the way an iPhone does: a fixed four-column grid, a dock, folders and pages. It has no widgets by design.</string>
+    <string name="role_primary">Set Klarheit as home</string>
+    <string name="role_fallback">Open system home settings</string>
+    <string name="empty_label">No apps</string>
+    <string name="default_folder_name">Folder</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="move_icon">Move icon</string>
+    <string name="done">Done</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="folder_name_hint">Folder name</string>
+    <string name="work_profile_suffix">work profile</string>
+    <string name="suspended_app">%1$s is unavailable in this profile</string>
+    <string name="disabled_app">%1$s is disabled</string>
+    <string name="launch_failed">Can\'t open %1$s</string>
+    <string name="dock_full">The dock is full</string>
+    <string name="folder_deleted_apps_restored">Apps moved back to the home screen</string>
+    <string name="move_icon_title">Move %1$s</string>
+    <string name="page_label">Page %1$d</string>
+    <string name="grid_description">Home screen</string>
+    <string name="folder_description">Folder %1$s</string>
+    <string name="placeholder_icon">App icon placeholder</string>
+</resources>
